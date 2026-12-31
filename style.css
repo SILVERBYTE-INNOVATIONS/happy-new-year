@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0b0d10;
+  color: #c8d2dc;
+  font-family: 'Archivo Black', 'Arial Black', sans-serif;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+
+#clock {
+  font-size: clamp(20px, 6vw, 36px);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.3em;
+}
+
+#mark {
+  font-size: clamp(24px, 8vw, 64px);
+  margin: 8px 0 14px;
+  background: linear-gradient(110deg, #69737d 40%, #fff 50%, #69737d 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 5s linear infinite;
+}
+
+button {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: none;
+  border: 1px solid #56616c;
+  border-radius: 20px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+@keyframes sheen {
+  from { background-position: 100% 0; }
+  to { background-position: -60% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mark {
+    animation: none;
+  }
+}
